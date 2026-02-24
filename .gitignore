@@ -27,17 +27,12 @@ env/
 ENV/
 .venv
 
-# Jupyter Notebook
-.ipynb_checkpoints
-*.ipynb
-
 # Streamlit
 .streamlit/
 .streamlit_cache/
 
 # Model files
 *.pkl
-*.joblib
 *.h5
 *.pt
 *.pth
