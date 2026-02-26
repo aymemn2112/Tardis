@@ -4,17 +4,18 @@ import streamlit as st
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import OrdinalEncoder
 
+# On stock le model et le cleaned_dataset dans des variables
 DATA_PATH = "cleaned_dataset.csv"
 MODEL_PATH = "model.joblib"
 
-
+# Load le dataFrame
 @st.cache_data
 def load_data(path: str) -> pd.DataFrame:
     df = pd.read_csv(path)
     df.columns = df.columns.str.strip()
     return df
 
-
+# Load model
 @st.cache_resource
 def load_model(path: str):
     return joblib.load(path)
@@ -71,7 +72,8 @@ def plot_top_stations(df: pd.DataFrame):
     ax.invert_yaxis()
     return fig
 
-
+# La fonction prend en paramètre notre dataFrame clean
+# La fonction retourne le graphique des retard moyen d'une gare en fonction du mois
 def plot_monthly_delay(df: pd.DataFrame):
     if "Date" not in df.columns:
         return None
@@ -129,6 +131,7 @@ def prediction_interface(model, df: pd.DataFrame) -> None:
             st.error(f"Prediction failed: {e}")
 
 
+# La fonction main reprend les fonction précédente pour chargé et affiché les donnée
 def main() -> None:
     st.set_page_config(page_title="TARDIS Dashboard", layout="wide")
     st.title("TARDIS - Train Delay Prediction Dashboard")
