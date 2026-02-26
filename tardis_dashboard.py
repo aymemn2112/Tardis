@@ -20,12 +20,15 @@ def load_model(path: str):
     return joblib.load(path)
 
 
-def compute_summary_metrics(df: pd.DataFrame) -> dict[str, float]:
+# La fonction prend en paramètre le dataFrame clean
+# Elle renvoie la cologne du Retard moyen de tous les trains à l'arrivée, le nombre de voyage total et le pourcentage de retard moyen à l'arrivée
+def compute_summary_metrics(df: pd.DataFrame) -> dict[str, float | int]:
     avg_delay = df["Retard moyen de tous les trains à l'arrivée"].mean()
     total_trips = len(df)
     punctuality_rate = (
         df["Retard moyen de tous les trains à l'arrivée"] <= 5
     ).mean() * 100
+
     return {
         "Average Delay (min)": round(avg_delay, 2),
         "Total Trips": total_trips,
@@ -33,7 +36,9 @@ def compute_summary_metrics(df: pd.DataFrame) -> dict[str, float]:
     }
 
 
-def plot_delay_distribution(df: pd.DataFrame) -> None:
+# La fonction prend en paramètre notre dataFrame clean
+# Elle renvoie le graphique du retard moyen de tous les trains à l'arrivée
+def plot_delay_distribution(df: pd.DataFrame):
     fig, ax = plt.subplots()
     ax.hist(
         df["Retard moyen de tous les trains à l'arrivée"],
@@ -43,10 +48,52 @@ def plot_delay_distribution(df: pd.DataFrame) -> None:
     )
     ax.set_xlabel("Delay (minutes)")
     ax.set_ylabel("Frequency")
+    ax.set_xlim(left=0)
     ax.set_title("Delay Distribution")
-    st.pyplot(fig)
+    return fig
 
 
+# La Fonction prend en paramètre le dataFrame clean
+# Elle renvoie un graphique décroissant des 10 gares les plus en retard en moyen
+def plot_top_stations(df: pd.DataFrame):
+    fig, ax = plt.subplots()
+
+    station_delays = (
+        df.groupby("Gare de départ")["Retard moyen de tous les trains à l'arrivée"]
+        .mean()
+        .sort_values(ascending=False)
+        .head(10)
+    )
+
+    ax.barh(station_delays.index, station_delays.values)
+    ax.set_xlabel("Average Delay (min)")
+    ax.set_title("Top 10 Stations by Avg Delay")
+    ax.invert_yaxis()
+    return fig
+
+
+def plot_monthly_delay(df: pd.DataFrame):
+    if "Date" not in df.columns:
+        return None
+
+    df = df.copy()
+    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+
+    monthly_delay = df.groupby(df["Date"].dt.month)[
+        "Retard moyen de tous les trains à l'arrivée"
+    ].mean()
+
+    fig, ax = plt.subplots()
+    ax.plot(monthly_delay.index, monthly_delay.values)
+    ax.set_xlabel("Month")
+    ax.set_ylabel("Average Delay (min)")
+    ax.set_title("Average Delay per Month")
+    return fig
+
+
+# La fonction prend en paramètre notre model et notre dataFrame clean
+# La fonction parcourt les données et en fonction de notre model et notre dataFrame.
+# La fonction renvoie une prédiction du retard du train possible entre 2 lieux
 def prediction_interface(model, df: pd.DataFrame) -> None:
     st.subheader("Predict Train Delay")
 
@@ -106,7 +153,20 @@ def main() -> None:
     col3.metric("Punctuality Rate (%)", metrics["Punctuality Rate (%)"])
 
     st.subheader("Delay Analysis")
-    plot_delay_distribution(df)
+
+    col1, col2, col3 = st.columns(3)
+
+    fig1 = plot_delay_distribution(df)
+    fig2 = plot_top_stations(df)
+    fig3 = plot_monthly_delay(df)
+
+    col1.pyplot(fig1)
+    col2.pyplot(fig2)
+
+    if fig3:
+        col3.pyplot(fig3)
+    else:
+        col3.info("No 'Date' column found for monthly analysis.")
 
     prediction_interface(model, df)
 
