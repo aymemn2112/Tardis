@@ -115,42 +115,47 @@ Then open:
 
 The Streamlit dashboard includes:
 
-- **Summary Statistics Panel**
-  - Total number of trips
-  - Average delay (minutes)
-  - Punctuality rate (%)
+### Summary Statistic Panel (SSP)
+- Total number of trips
+- Average delay (minutes)
+- Median delay (minutes)
+- Max delay (minutes)
+- Standard deviation
+- Punctuality rate (%)
 
-- **Delay Distribution Chart**
-  - Interactive histogram showing delay patterns
-  - Mean and median indicators
+### Delay Distribution Visualisation (DDV)
+- Interactive histogram showing delay patterns
+- Mean and median indicators
 
-- **Service Type Analysis**
-  - Compare National vs International services
+### Interactive Elements
+- **Filters** - By departure station, service type, and season
+- **Tabs** - Navigate between Delay Analysis, Station Analysis, and Prediction
 
-- **Seasonal Analysis**
-  - View delays by Winter, Spring, Summer, Autumn
+### Visualizations
+- Delay distribution histogram
+- Delay by service type (bar chart)
+- Delay by season (bar chart)
+- Station vs Season heatmap
+- Top delayed stations
+- Correlation matrix
 
-- **Station Explorer**
-  - Interactive filter by departure station
-  - Station-specific metrics
-
-- **Delay Prediction Interface**
-  - Input journey parameters (service, stations, date)
-  - Get predicted delay with recommendations
+### Prediction Interface
+- Input journey parameters (service, stations, duration, date)
+- Predict delay with recommendations
 
 ---
 
-### Feature Importance
+### Model Features
 
-1. Journey duration
-2. Number of scheduled circulations
-3. Departure station
-4. Number of cancellations
-5. Year
-6. Month
-7. Season
-8. Arrival station
-9. Service type
+1. Service (National/International)
+2. Departure station
+3. Arrival station
+4. Journey duration (minutes)
+5. Number of scheduled circulations
+6. Number of cancelled trains
+7. Year
+8. Month
+9. Season
 
 ---
 
@@ -159,10 +164,10 @@ The Streamlit dashboard includes:
 | Metric | Value |
 |--------|-------|
 | Original Records | 12,070 |
-| After Cleaning | 11,651 |
+| After Cleaning | 11,415 |
 | Average Delay | 6.16 min |
 | Punctuality Rate | 44.5% |
-| Best Model R² | ~83-85% |
+| Best Model R² | 42.0% |
 
 ---
 
@@ -178,25 +183,10 @@ The project includes 6 models with hyperparameter tuning:
 - **LightGBM**
 - **Tuned Gradient Boosting** (with RandomizedSearchCV)
 
-Best model: Gradient Boosting with hyperparameter tuning
-- **RMSE**: ~1.71 minutes
-- **MAE**: ~0.98 minutes
-- **R²**: ~83-85%
-
----
-
-## Dashboard Features
-
-The enhanced Streamlit dashboard includes:
-
-- **Summary Statistics Panel** - Total trips, average/median delay, punctuality rate
-- **Interactive Filters** - By station, service type, and season
-- **Delay Distribution Chart** - Histogram with mean/median lines
-- **Service Type Analysis** - Bar chart comparing National vs International
-- **Seasonal Analysis** - Delays by Winter, Spring, Summer, Autumn
-- **Station Heatmap** - Top stations by season matrix
-- **Top Delayed Stations** - Horizontal bar chart
-- **Prediction Interface** - Input journey details and get delay predictions with recommendations
+Best model: Tuned Gradient Boosting with hyperparameter tuning
+- **RMSE**: 3.36 minutes
+- **MAE**: 1.97 minutes
+- **R²**: 42.0%
 
 ---
 
