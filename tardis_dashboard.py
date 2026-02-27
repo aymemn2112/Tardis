@@ -55,21 +55,30 @@ def plot_delay_distribution(df: pd.DataFrame):
 
 
 # La Fonction prend en paramètre le dataFrame clean
-# Elle renvoie un graphique décroissant des 10 gares les plus en retard en moyen
-def plot_top_stations(df: pd.DataFrame):
+# Elle renvoie un graphique des retards moyens en fonction de la saison
+def plot_delay_by_season(df: pd.DataFrame):
     fig, ax = plt.subplots()
+    df["Date"] = pd.to_datetime(df["Date"])
+    def get_season(month):
+        if month in [12, 1, 2]:
+            return "Hiver"
+        elif month in [3, 4, 5]:
+            return "Printemps"
+        elif month in [6, 7, 8]:
+            return "Été"
+        else:
+            return "Automne"
 
-    station_delays = (
-        df.groupby("Gare de départ")["Retard moyen de tous les trains à l'arrivée"]
+    df["Saison"] = df["Date"].dt.month.apply(get_season)
+    season_delays = (
+        df.groupby("Saison")["Retard moyen de tous les trains à l'arrivée"]
         .mean()
-        .sort_values(ascending=False)
-        .head(10)
+        .reindex(["Hiver", "Printemps", "Été", "Automne"])  # ordre logique
     )
-
-    ax.barh(station_delays.index, station_delays.values)
-    ax.set_xlabel("Average Delay (min)")
-    ax.set_title("Top 10 Stations by Avg Delay")
-    ax.invert_yaxis()
+    ax.bar(season_delays.index, season_delays.values)
+    ax.set_xlabel("Saison")
+    ax.set_ylabel("Retard moyen (min)")
+    ax.set_title("Retard moyen des trains par saison")
     return fig
 
 # La fonction prend en paramètre notre dataFrame clean
@@ -160,7 +169,7 @@ def main() -> None:
     col1, col2, col3 = st.columns(3)
 
     fig1 = plot_delay_distribution(df)
-    fig2 = plot_top_stations(df)
+    fig2 = plot_delay_by_season(df)
     fig3 = plot_monthly_delay(df)
 
     col1.pyplot(fig1)
