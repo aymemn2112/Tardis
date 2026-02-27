@@ -14,7 +14,7 @@ TARDIS (Train Arrival and Real-time Delay Information System) is a data analysis
 - Build a predictive model to forecast delay duration
 - Present insights through an interactive Streamlit dashboard
 
-  ---
+---
 
 ## Project Files
 
@@ -35,6 +35,33 @@ TARDIS (Train Arrival and Real-time Delay Information System) is a data analysis
 | `delay_by_season.png`| Delay by season chart|
 | `top_delayed_stations.png`| Top delayed stations chart|
 | `.gitignore`| Git ignore file|
+| `bonus/`| Bonus notebooks for JSON, Excel, and SQL processing|
+
+---
+
+## Bonus Features
+
+The `bonus/` folder contains additional notebooks for processing different data formats:
+
+| File | Description |
+|------|-------------|
+| `bonus/bonus_json.ipynb` | Process JSON data files |
+| `bonus/bonus_excel.ipynb` | Process Excel data files |
+| `bonus/bonus_sql.ipynb` | Process SQLite database files |
+| `bonus/main.py` | Main script to run the appropriate notebook based on input file |
+
+### Running Bonus Processing
+
+```bash
+# Process JSON file
+python bonus/main.py data/project_dataset.json
+
+# Process Excel file
+python bonus/main.py data/project_dataset.xlsx
+
+# Process SQLite database
+python bonus/main.py data/project_dataset.db
+```
 
 ---
 
@@ -48,7 +75,7 @@ TARDIS (Train Arrival and Real-time Delay Information System) is a data analysis
 
 2. **Create a virtual environment**
    ```bash
-   python -m venv venv
+   python3 -m venv venv
    ```
    
    ```bash
@@ -57,7 +84,7 @@ TARDIS (Train Arrival and Real-time Delay Information System) is a data analysis
 
 3. **Install dependencies**
    ```bash
-   pip install -r requirements.txt
+   pip3 install -r requirements.txt
    ```
 
 ---
@@ -131,13 +158,46 @@ The Streamlit dashboard includes:
 
 | Metric | Value |
 |--------|-------|
-| Original Records | XXX |
-| After Cleaning | XXX |
-| Average Delay | XXX |
-| Punctuality Rate | XXX |
-| Best Model R² | XXX |
+| Original Records | 12,070 |
+| After Cleaning | 11,651 |
+| Average Delay | 6.16 min |
+| Punctuality Rate | 44.5% |
+| Best Model R² | ~83-85% |
 
-To complete once done.
+---
+
+## Model Performance
+
+The project includes 6 models with hyperparameter tuning:
+
+- **Baseline** (Mean prediction)
+- **Linear Regression**
+- **Random Forest**
+- **Gradient Boosting**
+- **XGBoost**
+- **LightGBM**
+- **Tuned Gradient Boosting** (with RandomizedSearchCV)
+
+Best model: Gradient Boosting with hyperparameter tuning
+- **RMSE**: ~1.71 minutes
+- **MAE**: ~0.98 minutes
+- **R²**: ~83-85%
+
+---
+
+## Dashboard Features
+
+The enhanced Streamlit dashboard includes:
+
+- **Summary Statistics Panel** - Total trips, average/median delay, punctuality rate
+- **Interactive Filters** - By station, service type, and season
+- **Delay Distribution Chart** - Histogram with mean/median lines
+- **Service Type Analysis** - Bar chart comparing National vs International
+- **Seasonal Analysis** - Delays by Winter, Spring, Summer, Autumn
+- **Station Heatmap** - Top stations by season matrix
+- **Top Delayed Stations** - Horizontal bar chart
+- **Prediction Interface** - Input journey details and get delay predictions with recommendations
+
 ---
 
 ## Technologies Used
@@ -147,6 +207,8 @@ To complete once done.
 - **matplotlib** - Static plotting
 - **seaborn** - Statistical graphics
 - **scikit-learn** - Machine learning
+- **xgboost** - XGBoost regressor
+- **lightgbm** - LightGBM regressor
 - **streamlit** - Web application framework
 - **joblib** - Model serialization
 - **jupyter** - Interactive notebooks
